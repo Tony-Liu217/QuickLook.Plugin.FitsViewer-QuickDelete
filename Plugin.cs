@@ -158,21 +158,37 @@ namespace QuickLook.Plugin.FitsViewer
         public void Prepare(string path, ContextObject context)
         {
             _fitsImagePtr = NativeMethods.FitsImageCreate(path);
-            ImageDim outputDim = NativeMethods.FitsImageGetOutputDim(_fitsImagePtr);
+            try
+            {
+                ImageDim outputDim = NativeMethods.FitsImageGetOutputDim(_fitsImagePtr);
 
-            var size = new Size(outputDim.nx, outputDim.ny);
-            context.SetPreferredSizeFit(size, 0.8);
+                var size = new Size(outputDim.nx, outputDim.ny);
+                context.SetPreferredSizeFit(size, 0.8);
+            }
+            catch
+            {
+                ReleaseFitsImage();
+                throw;
+            }
         }
 
 
         public void View(string path, ContextObject context)
         {
-            var header = NativeMethods.FitsImageGetHeader(_fitsImagePtr);
-
-            ImageDim outputDim = NativeMethods.FitsImageGetOutputDim(_fitsImagePtr);
-
-            byte[] img = new byte[outputDim.nx * outputDim.ny * outputDim.nc];
-            NativeMethods.FitsImageGetPixData(_fitsImagePtr, img);
+            Dictionary<string, string> header;
+            ImageDim outputDim;
+            byte[] img;
+            try
+            {
+                header = NativeMethods.FitsImageGetHeader(_fitsImagePtr);
+                outputDim = NativeMethods.FitsImageGetOutputDim(_fitsImagePtr);
+                img = new byte[checked(outputDim.nx * outputDim.ny * outputDim.nc)];
+                NativeMethods.FitsImageGetPixData(_fitsImagePtr, img);
+            }
+            finally
+            {
+                ReleaseFitsImage();
+            }
 
             BitmapSource bitmapSource;
             int rawStride = outputDim.nx * outputDim.nc;
@@ -194,10 +210,18 @@ namespace QuickLook.Plugin.FitsViewer
             context.IsBusy = false;
         }
 
+        private void ReleaseFitsImage()
+        {
+            if (_fitsImagePtr == IntPtr.Zero)
+                return;
+
+            NativeMethods.FitsImageDestroy(_fitsImagePtr);
+            _fitsImagePtr = IntPtr.Zero;
+        }
+
         public void Cleanup()
         {
-            if (_fitsImagePtr != IntPtr.Zero)
-                NativeMethods.FitsImageDestroy(_fitsImagePtr);
+            ReleaseFitsImage();
 
             _ip?.Dispose();
             _ip = null;
