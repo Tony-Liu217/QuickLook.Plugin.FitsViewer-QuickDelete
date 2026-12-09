@@ -2,7 +2,30 @@
 
 This Windows fork of [QuickLook.Plugin.FitsViewer](https://github.com/siyu6974/QuickLook.Plugin.FitsViewer) lets you delete a rejected FITS frame from File Explorer while its QuickLook preview is open.
 
-FITS image Plugin for QL-win, featuring 
+## 安装到 QuickLook · Windows installation
+
+**[下载 QuickDelete 1.3.1 插件包（.qlplugin）](https://github.com/Tony-Liu217/QuickLook.Plugin.FitsViewer-QuickDelete/releases/download/1.3.1/QuickLook.Plugin.FitsViewer.1.3.1.qlplugin)** · [所有版本与校验值](https://github.com/Tony-Liu217/QuickLook.Plugin.FitsViewer-QuickDelete/releases)
+
+1. **启动 QuickLook**。从 [QuickLook 官方下载页](https://github.com/QL-Win/QuickLook/releases/latest) 获取 Windows 版，安装并运行。确认任务栏通知区域中有 QuickLook 图标。
+2. **下载插件**。点击上方链接，保存 `QuickLook.Plugin.FitsViewer.1.3.1.qlplugin`。保留原扩展名，无需解压。GitHub 的 `Source code (zip)` 仅包含源码。
+3. **按空格键安装**。在文件资源管理器中单击选中下载的 `.qlplugin` 文件，按一次 **空格键**，再点击 QuickLook 预览窗口中的 **安装（Install）**。
+4. **重启 QuickLook**。右键单击任务栏通知区域中的 QuickLook 图标，选择 **退出（Quit）**，然后从开始菜单重新启动 QuickLook。
+5. **验证安装**。在资源管理器中选中一张 `.fits`、`.fit` 或 `.fts` 图像，按空格键。能看到图像并能从右上角的信息按钮查看 FITS 文件头，就说明插件已加载。首次测试删除时请使用文件副本。
+
+如果按空格键没有出现安装窗口，请检查 QuickLook 是否正在运行、文件名是否以 `.qlplugin` 结尾，以及焦点是否在资源管理器的文件列表中。已安装原版 FitsViewer 的用户也可按上述步骤升级，完成后请重启 QuickLook。
+
+### Install or upgrade in English
+
+1. Install and launch [QuickLook for Windows](https://github.com/QL-Win/QuickLook/releases/latest). Look for its icon in the system tray.
+2. [Download the QuickDelete 1.3.1 plugin](https://github.com/Tony-Liu217/QuickLook.Plugin.FitsViewer-QuickDelete/releases/download/1.3.1/QuickLook.Plugin.FitsViewer.1.3.1.qlplugin). Keep the `.qlplugin` file intact. The source ZIP is for developers.
+3. In File Explorer, single-click the `.qlplugin` file, press **Space**, then click **Install** in the QuickLook preview.
+4. Right-click the QuickLook tray icon, choose **Quit**, then start QuickLook again from the Start menu.
+5. Select a FITS image and press **Space**. Check that the image appears and the info button opens its FITS header. Use a copy for your first deletion test.
+
+[QuickLook plugin installation guide](https://github.com/QL-Win/QuickLook/wiki/Available-Plugins#how-to-install-or-upgrade-a-plugin) · [Original installation video](https://youtu.be/oMexMV3Yx3E)
+
+## Features
+
 - auto debayer if needed
 - auto stretch, producing similar image as PI
 - FITS header available via the little info icon on the top-right corner
@@ -32,16 +55,7 @@ The plugin releases the file as soon as it has read the header and pixels. File 
 * post: primary sub rejection for things like satelite trails and bad tracking
 
 
-## Install
-A short video demo & instruction is available [here](https://youtu.be/oMexMV3Yx3E)
-1. Download and run QuickLook for windows [here](https://github.com/QL-Win/QuickLook)
-2. Use a `.qlplugin` built from this fork. Check [QuickDelete releases](https://github.com/Tony-Liu217/QuickLook.Plugin.FitsViewer-QuickDelete/releases) for a package or follow the [build instructions](#develop) below. The original upstream package does not include this change.
-3. Find the file you just downloaded in the File Explorer, for example "QuickLook.Plugin.FitsViewer.qlplugin"
-4. Select it and then hit the space key, click "click here to install this plugin"
-5. Restart QuickLook (find the icon on the system tray, right-click Quit, and relaunch) / or just restart your PC
-6. Enjoy, try hit the space key on a FITS file
-
-You can also find the mac version [here](https://apps.apple.com/us/app/quickfits/id1551075981?mt=12)  
+The original author also offers [QuickFits for macOS](https://apps.apple.com/us/app/quickfits/id1551075981?mt=12). This QuickDelete plugin is for Windows.
 
 ## Known issues
 The plugin will crash if
